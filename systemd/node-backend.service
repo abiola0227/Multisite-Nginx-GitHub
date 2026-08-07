@@ -1,0 +1,19 @@
+[Unit]
+Description=Node Backend Service
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/node /home/vagrant/node-backend/app.js
+WorkingDirectory=/home/vagrant/node-backend
+Restart=always
+User=vagrant
+Environment=NODE_ENV=production
+
+
+StandardOutput=append:/var/log/multisite/node/node.log
+StandardError=append:/var/log/multisite/node/node-error.log
+
+[Install]
+WantedBy=multi-user.target
+
+

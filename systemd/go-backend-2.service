@@ -1,0 +1,17 @@
+[Unit]
+Description=Go Backend Service
+After=network.target
+
+[Service]
+ExecStart=/home/vagrant/go-backend/go-backend --port 7002
+WorkingDirectory=/home/vagrant/go-backend
+Restart=always
+User=vagrant
+
+StandardOutput=append:/var/log/multisite/go/go.log
+StandardError=append:/var/log/multisite/go/go-error.log
+
+[Install]
+WantedBy=multi-user.target
+
+

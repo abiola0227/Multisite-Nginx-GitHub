@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Site 2</title>
+</head>
+<body>
+<h1>Welcome to Site 2</h1>
+<p>This site connects to a Node backend through Nginx. Unlike Site1, which uses two backends, Site2 is intentionally simpler and uses only one service.</p>
+</body>
+</html>
+
+<button id="nodeBtn">Call Node Backend</button>
+<pre id="output"></pre>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+document.getElementById("nodeBtn").addEventListener("click", function() {
+fetch("/api")
+.then(function(res) { return res.json(); })
+.then(function(data) {
+document.getElementById("output").textContent = JSON.stringify(data, null, 2);
+})
+.catch(function(err) {
+document.getElementById("output").textContent = "Error: " + err;
+});
+});
+
+});
+</script>
+
+</body>
+</html>
+
+
